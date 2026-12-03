@@ -87,3 +87,7 @@ h2, h3, h4, h5, h6 {
 div.expressive-code {
     font-variant-ligatures: none;
 }
+
+code {
+    font-variant-ligatures: none;
+}

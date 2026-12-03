@@ -27,3 +27,6 @@ pnpm-debug.log*
 public/pagefind-old
 pagefind
 .validations
+
+# Artifacts
+.ai-docs

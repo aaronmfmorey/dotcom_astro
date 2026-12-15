@@ -55,12 +55,14 @@ export default defineConfig({
       defaultProps: {
         frame: 'terminal',
       },
-      themes: ['catppuccin-latte'],
+      themes: ['catppuccin-latte', "catppuccin-mocha"],
       styleOverrides: {
         // You can also override styles
         borderRadius: '3px',
         codeFontSize: '0.75rem'
       },
+      useDarkModeMediaQuery: false,
+      themeCssSelector: (theme) => `[data-theme='${theme.type}']`,
     }),
     mdx()
   ],

@@ -1,8 +1,8 @@
 @reference './utilities.css';
 
 html {
-    color: var(--near-black);
-    background-color: var(--white);
+    color: var(--color-body-text);
+    background-color: var(--background-color);
 }
 
 h1 {
@@ -226,32 +226,32 @@ section.footnotes h2 {
 }
 
 /* Override for dark mode */
-html[data-theme="dark"] {
-    background-color: var(--black);
-    color: var(--dark-color-body-text);
-    font-family: var(--dark-ff-body);
-    font-size: 18px;
+/*html[data-theme="dark"] {*/
+/*    background-color: var(--black);*/
+/*    color: var(--dark-color-body-text);*/
+/*    font-family: var(--dark-ff-body);*/
+/*    font-size: 18px;*/
 
-    main {
-        max-width: clamp(250px, 60sch, 100%);
-    }
+/*    !*main {*!*/
+/*    !*    max-width: clamp(250px, 60sch, 100%);*!*/
+/*    !*}*!*/
 
-    a {
-        color: var(--dark-color-links);
-    }
+/*    a {*/
+/*        color: var(--dark-color-links);*/
+/*    }*/
 
-    h1, h2, h3, h4, h5, h6 {
-        font-family: var(--ff-code);
-        letter-spacing: -0.08em;
-        color: var(--dark-heading-color);
-    }
+/*    h1, h2, h3, h4, h5, h6 {*/
+/*        font-family: var(--ff-code);*/
+/*        letter-spacing: -0.08em;*/
+/*        color: var(--dark-heading-color);*/
+/*    }*/
 
-    blockquote {
-        color: var(--dark-blockquote-color);
-        font-style: italic;
-    }
+/*    blockquote {*/
+/*        color: var(--dark-blockquote-color);*/
+/*        font-style: italic;*/
+/*    }*/
 
-    blockquote em {
-        font-style: normal;
-    }
-}
+/*    blockquote em {*/
+/*        font-style: normal;*/
+/*    }*/
+/*}*/

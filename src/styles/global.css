@@ -4,10 +4,11 @@
 :root {
     /* Fonts */
     /* Based on Modern Font Stacks: https://modernfontstacks.com/?stack=system-ui */
-/*    --ff-oldstyle: "Vollkorn", 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', "P052", serif; */
-    --ff-oldstyle:  'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif;
-    --ff-subheads: "Source Serif 4", "Old Standard TT", "Helvetica", sans-serif;
+    /*    --ff-oldstyle: "Vollkorn", 'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', "P052", serif; */
+    --ff-oldstyle: 'Iowan Old Style', 'Palatino Linotype', 'URW Palladio L', P052, serif;
+    --ff-alternate-serif: "Source Serif 4", "Old Standard TT", "Helvetica", sans-serif;
     --ff-code: "JetBrains Mono", monospace;
+    --ff-alternate-code: "VT323", "Jersey 10", monospace;
 
     /* Font sizes */
     --font-size: 20px;
@@ -23,6 +24,7 @@
     --red: #d02525;
     --burgundy: #660033;
     --black: #000000;
+    --damn-near-black: #111111;
     --near-black: #333333;
     --grey: #595757;
     --medium-grey: #999;
@@ -48,20 +50,55 @@
     --catpuccin-text: #cdd6f4;
     --catpuccin-subtext0: #a6adc8;
     --catpuccin-surface0: #313244;
+}
 
-    /* Color Uses */
-    --color-links: var(--charcoal-blue);
-    --color-links-hover: var(--darker-charcoal-blue);
-    --color-body-text: var(--near-black);
+:root.light {
+    --color-body-text: #000;
+    --color-background: #fff;
+    --ff-body-text: var(--ff-oldstyle);
+    --ff-subheads: var(--ff-alternate-serif);
+    --subhead-font-weight: 700;
+}
 
-    /* Dark Theme Color Uses */
-    --dark-background-color: var(--catpuccin-surface0);
-    --dark-color-links: var(--catpuccin-green);
-    --dark-color-body-text: var(--catpuccin-text);
-    --dark-heading-color: var(--catpuccin-peach);
-    --dark-ff-body: var(--ff-code);
-    --dark-blockquote-color: var(--catpuccin-subtext0);
-    --background-color: var(--dark-background-color);
+:root.dark {
+    --color-body-text: var(--nearly-white);
+    /*--color-body-text: var(--catpuccin-text);*/
+    --color-background: var(--damn-near-black);
+    /*--color-background: var(--catpuccin-surface0);*/
+    /*--ff-body-text: var(--ff-code);*/
+    /*--ff-subheads: var(--ff-alternate-code);*/
+    /*--subhead-font-weight: 400;*/
+}
+
+@media (prefers-color-scheme: light) {
+    html {
+        /* Color Uses */
+        --color-links: var(--charcoal-blue);
+        --color-links-hover: var(--darker-charcoal-blue);
+        --color-body-text: var(--damn-near-black);
+        --ff-body: var(--ff-oldstyle);
+        --ff-subheads: var(--ff-alternate-serif);
+        --background-color: var(--white);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    html {
+        --background-color: var(--catpuccin-surface0);
+        --color-links: var(--catpuccin-green);
+        --color-links-hover: var(--catpuccin-green);
+        --color-body-text: var(--near-black);
+        /*--color-body-text: var(--catpuccin-text);*/
+        --heading-color: var(--catpuccin-peach);
+        /*--ff-body: var(--ff-code);*/
+        /*--ff-subheads: var(--ff-alternate-code);*/
+        --blockquote-color: var(--catpuccin-subtext0);
+    }
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-body-text);
 }
 
 /* Then import your custom style files */

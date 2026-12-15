@@ -1,0 +1,23 @@
+<script>
+    const select = document.createElement('select');
+    const header = document.querySelector('header');
+    const root = window.document.documentElement;
+    const isSystem = root.classList.contains('system');
+    const isLight = root.classList.contains('light') && !isSystem;
+    const isDark = root.classList.contains('dark') && !isSystem;
+
+    select.innerHTML = `
+    <option value="light" ${isLight ? 'selected' : ''}>Light</option>
+    <option value="dark" ${isDark ? 'selected' : ''}>Dark</option>
+    <option value="system" ${isSystem ? 'selected' : ''}>System</option>
+  `;
+
+    select.addEventListener('change', (event) => {
+        const theme = (event.target as HTMLSelectElement).value;
+        document.dispatchEvent(
+            new CustomEvent('theme-toggle-event', { detail: theme }),
+        );
+    });
+
+    header?.appendChild(select);
+</script>

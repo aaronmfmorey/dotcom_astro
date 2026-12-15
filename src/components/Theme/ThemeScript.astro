@@ -1,0 +1,57 @@
+<script is:inline>
+    // CREDIT: https://spilled.online/posts/astro-dark-theme-toggle/
+    (function(){
+        const root = window.document.documentElement;
+        const persistedColorPreference = localStorage.getItem('color-mode');
+        const mQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+        if (persistedColorPreference) {
+            setColorMode(persistedColorPreference);
+        } else {
+            setColorMode();
+        }
+
+        // Listen to user setting theme
+        document.addEventListener("theme-toggle-event", (e) => {
+            setColorMode(e.detail);
+        });
+
+        // Listen to device theme change
+        mQuery.addEventListener('change', () => {
+            const isSystem = root.classList.contains('system');
+            if (isSystem) {
+                setColorMode();
+            }
+        });
+
+        // listen to load from back/forward cache /* */
+        window.addEventListener('pageshow', (e) => {
+            if (e.persisted) {
+                const persistedColorPreference = localStorage.getItem(colorModeKey);
+                setColorMode(persistedColorPreference || 'system');
+            }
+        });
+
+        function setColorMode(colorMode = 'system') {
+            debugger;
+            if (colorMode === 'system') {
+                root.classList.add('system');
+                const isDefaultDark = mQuery.matches;
+                root.classList.toggle('light', !isDefaultDark);
+                root.classList.toggle('dark', isDefaultDark);
+                root.dataset.theme = isDefaultDark ? 'dark' : 'light';
+                localStorage.removeItem('color-mode');
+            } else {
+                root.classList.remove('system');
+                root.classList.toggle('light', colorMode === 'light');
+                root.classList.toggle('dark', colorMode === 'dark');
+                root.dataset.theme = colorMode;
+                localStorage.setItem('color-mode', colorMode);
+            }
+        }
+
+        document.addEventListener('theme-toggle-event', (e) => {
+            setColorMode(e.detail);
+        });
+    })();
+</script>

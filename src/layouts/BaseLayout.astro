@@ -1,4 +1,6 @@
 ---
+import ThemeScript from "@components/Theme/ThemeScript.astro";
+import ThemeToggle from "@components/Theme/ThemeToggle.astro";
 export interface Props {
     pageTitle: string,
     excludeFromStaticSearch?: boolean,
@@ -16,6 +18,15 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 ---
 <html lang="en" data-theme="light">
 <head>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=VT323&display=swap" rel="stylesheet">
+
+
+
+    <ThemeScript />
+    <ThemeToggle />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />

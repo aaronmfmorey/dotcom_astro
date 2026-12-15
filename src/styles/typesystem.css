@@ -44,7 +44,7 @@ p {
 
 html {
     font-size: var(--font-size);
-    font-family: var(--ff-oldstyle);
+    font-family: var(--ff-body-text);
 }
 
 h6 {
@@ -75,11 +75,10 @@ h1, h2, h3, h4, h5, h6 {
     font-family: var(--ff-subheads);
     margin-top: .5em;
     margin-bottom: .125em;
-    font-weight: 700;
+    font-weight: var(--subhead-font-weight);
 }
 
 h2, h3, h4, h5, h6 {
-    font-family: var(--ff-subheads);
     letter-spacing: -0.02em;
 }
 

@@ -9,7 +9,8 @@
     "subm": "git submodule update --remote --recursive",
     "lint": "scripts/lint.sh",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "bump": "scripts/bump_version.sh"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.3",

@@ -1,7 +1,7 @@
 {
   "name": "dotcom_astro",
   "type": "module",
-  "version": "2.0.28",
+  "version": "2.0.29",
   "scripts": {
     "dev": "astro dev",
     "host": "astro dev --host",
@@ -10,7 +10,7 @@
     "lint": "scripts/lint.sh",
     "preview": "astro preview",
     "astro": "astro",
-    "bump": "yes | scripts/bump_version.sh"
+    "bump": "scripts/bump_version.sh"
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.3",

@@ -4,6 +4,14 @@ on:
     branches:
       - main
 
+# Run one deploy at a time so two runs don't bump the version at once
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -14,6 +22,8 @@ jobs:
       - name: Checkout repository with submodules
         uses: actions/checkout@v5
         with:
+          ref: ${{ github.ref_name }} # latest main, including earlier bumps
+          fetch-depth: 0              # history is needed for the comparison
           submodules: 'recursive'
           token: ${{ secrets.AMDOTCOM_CLOUDFLARE_WORKERS }}
           persist-credentials: true
@@ -31,6 +41,26 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Bump version if this push didn't
+        id: version
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Fall back to the previous commit if "before" is unavailable
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            BEFORE="$GITHUB_SHA^"
+          fi
+
+          OLD=$(git show "$BEFORE:package.json" | jq -r .version)
+          NEW=$(git show "$GITHUB_SHA:package.json" | jq -r .version)
+
+          if [ "$OLD" = "$NEW" ]; then
+            npm version patch --no-git-tag-version
+            echo "bumped=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Version already changed: $OLD -> $NEW"
+          fi
+
       - name: Build Astro site
         run: npm run build
 
@@ -38,3 +68,13 @@ jobs:
         run: npx wrangler deploy --env production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
+
+      - name: Commit version bump
+        if: steps.version.outputs.bumped == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git commit -m "chore: bump version to $(jq -r .version package.json) [skip ci]"
+          git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

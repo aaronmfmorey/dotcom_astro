@@ -1,5 +1,7 @@
 #!/usr/bin/env zsh
 
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
 last_push() {
   cd "$1" || return 1
   gh api "repos/{owner}/{repo}/activity?ref=main&per_page=1" --jq '.[0].timestamp // empty'
@@ -23,5 +25,6 @@ echo "Web push date: $(show_local $web_push)"
 
 # UTC timestamps in the same format sort correctly as strings
 if [[ $web_push < $content_push ]]; then
+  cd ~/Projects/production/dotcom_astro || exit 1
   npm run bump
 fi

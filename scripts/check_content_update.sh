@@ -7,6 +7,9 @@ log=/Users/aaronmorey/tmp/check_content_update.log
 tmp=$(mktemp) || exit 1
 exec > "$tmp" 2>&1
 
+echo "\n=== check_content_update.sh ===" >> $log
+echo "`date -u '+%Y-%m-%dT%H:%M:%SZ'` - Starting" >> $log
+
 trap 'code=$?
   if (( code != 0 )); then
     { echo "=== $(date) | exit $code ==="; cat "$tmp"; } >> "$log"
@@ -47,7 +50,6 @@ echo "Web push date: $(show_local $web_push)" >> $log
 if [[ $web_push < $content_push ]]; then
   cd ~/Projects/production/dotcom_astro || exit 1
   ./scripts/bump_version.sh --yes
-  echo $? >> $log
 else 
   echo "`date -u '+%Y-%m-%dT%H:%M:%SZ'` Nothing to push" >> $log
 fi

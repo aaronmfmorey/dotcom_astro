@@ -35,6 +35,7 @@ const bookshopSlug = book.bookshop_slug ?? book.isbn13;
                 }
             </h3>
             <div class="book-info">
+            <em>By:</em>
                 {
                     authorMatchesTag(book.author, uniqueTags)
                         ? <a href=`/tags/${slugify(book.author)}/`>{book.author}</a>
@@ -42,7 +43,7 @@ const bookshopSlug = book.bookshop_slug ?? book.isbn13;
                 }
             </div>
             <div class="book-info">
-                <div>Finished: {formatDateLong(book.date_read)}
+                <div><em>Finished:</em> {formatDateLong(book.date_read)}
                 {
                     book.running_total && book.running_total > 1 ?
                         <span >(Re-read: {book.running_total})</span>
@@ -87,6 +88,7 @@ const bookshopSlug = book.bookshop_slug ?? book.isbn13;
     .book-info-container {
         flex: 3;
         padding: 5px;
+        font-size: .9em;
     }
 
 </style>

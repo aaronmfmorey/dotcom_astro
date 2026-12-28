@@ -3,7 +3,7 @@ import html from 'remark-html';
 import {exec} from 'node:child_process';
 import {promisify} from "node:util";
 import crypto from "node:crypto";
-import type {Tag} from '@types/components.ts';
+import type {Tag} from '@ts-types/components.ts';
 
 const execAsync = promisify(exec);
 
@@ -71,7 +71,7 @@ export const formatYearForEra = function(year: number, includeAD: boolean = fals
     } else if (includeAD) {
         return "AD " + year;
     } else {
-        return year;
+        return year.toString();
     }
 }
 

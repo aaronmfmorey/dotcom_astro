@@ -4,7 +4,7 @@ export interface Props {
     yearCounts: BookEntryYearlyTotals
 }
 
-import {type BookEntryYearlyTotals} from "@types/components.ts";
+import {type BookEntryYearlyTotals} from "@ts-types/components.ts";
 const {yearRead, yearCounts} = Astro.props;
 import {getYearHeaderTemplate} from "@utils/reading.ts";
 ---

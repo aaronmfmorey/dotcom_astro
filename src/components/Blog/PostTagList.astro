@@ -1,21 +1,27 @@
 ---
+import type {Tag} from "@ts-types/components.ts";
+interface Props {
+    tags: Array<string>;
+}
 import PostTag from "./PostTag.astro";
 const {tags} = Astro.props;
+import { buildTagColorsMap } from '@utils/utils.ts';
+import TagDot from "@components/Blog/TagDot.astro";
+const tagMap: Tag[] = buildTagColorsMap(tags);
 ---
 <span class="pb-[10px] byline-wrapper">
     {
-        !!tags
-            ? <i class="fa fa-tag pr-1"/>
-            : ""
-    }
-    {
-        !!tags ?
-            tags.map((tag :String, index, arr) => <PostTag tag={tag} index={index} arr={arr} />)
+        !!tagMap ?
+            tagMap.map((tag, index, arr) => <span style="white-space: nowrap;">
+                    <TagDot tag={tag} styles="display: inline-block; vertical-align: middle; margin-left: 2px;" />
+                    <PostTag tag={tag} />&nbsp;
+                </span>)
             : ""
     }
 </span>
 <style>
-    .byline-wrapper{
-        padding-left: 10px;
+    .byline-wrapper {
+        display: flex;
+        flex-wrap: wrap;
     }
 </style>

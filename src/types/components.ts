@@ -22,4 +22,9 @@ export interface GoodreadsBook {
     running_total: number
 }
 
+export interface Tag {
+    name: string,
+    color: string
+}
+
 export type BookEntryYearlyTotals = Record<'count'|'pages', number>

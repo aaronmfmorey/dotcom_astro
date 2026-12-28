@@ -2,6 +2,8 @@ import {remark} from 'remark';
 import html from 'remark-html';
 import {exec} from 'node:child_process';
 import {promisify} from "node:util";
+import crypto from "node:crypto";
+import type {Tag} from '@types/components.ts';
 
 const execAsync = promisify(exec);
 
@@ -77,6 +79,14 @@ export const getAllTagsForAuthorMatch = function(allPosts: Array<any>): Array<st
     let allTags = allPosts.map((post) => post.data.tags).flat();
     return [... new Set(allTags)].filter(tag => tag !== null)
         .map((tag :string) => tag.toLowerCase().replaceAll(" ", ""));
+}
+
+export const buildTagColorsMap = function(tagStrings: Array<string>): Array<Tag>  {
+    return tagStrings.map(tag => {
+        let tagHash = crypto.hash('md5', tag, 'hex');
+        let color = `#${tagHash.substring(0,6)}`;
+        return {name: tag, color: color};
+    });
 }
 
 export const humanReadableDate = function(value: string) {

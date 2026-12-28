@@ -1,11 +1,13 @@
 ---
 import {slugify} from "@utils/utils.ts";
-const {tag, index, arr} = Astro.props;
+import type {Tag} from "@ts-types/components.ts";
+import TagDot from "@components/Blog/TagDot.astro";
+interface Props {
+    tag: Tag
+}
+const {tag} = Astro.props;
 ---
 <span class="fa-tag-wrapper">
-    <a href={`/tags/${slugify(tag)}`}>{tag}</a>{
-        index < arr.length - 1
-            ? ","
-            : ""
-    }
+    <TagDot tag={tag} />
+    <a href={`/tags/${slugify(tag.name)}`}>{tag.name}</a>
 </span>

@@ -1,11 +1,15 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
 import {getCollection} from "astro:content";
-import { slugify } from "@utils/utils.js";
-import crypto from 'node:crypto';
+
+import type {Tag} from '@ts-types/components.ts';
+
+import { slugify, buildTagColorsMap } from "@utils/utils.js";
+import TagDot from "@components/Blog/TagDot.astro";
+
 const pageTitle = "Tag Index";
 const allPosts = await getCollection('blog');
-let tagDict = {};
+let tagDict: Record<string, number> = {};
 
 allPosts.forEach(post => {
     if (post.data.tags) {
@@ -20,20 +24,16 @@ allPosts.forEach(post => {
 })
 
 let sortedTags = Object.keys(tagDict)
-    .sort((a,b) => a.localeCompare(b, {sensitivity: 'base'}));
+    .sort((a,b) => a.localeCompare(b, 'en', {sensitivity: 'base'}));
 
-let tagMap = sortedTags.map(tag => {
-    let tagHash = crypto.hash('md5', tag, 'hex');
-    let color = `#${tagHash.substring(0,6)}`;
-    return {name: tag, color: color};
-});
+let tagMap: Tag[] = buildTagColorsMap(sortedTags);
 
 ---
 <BaseLayout pageTitle={pageTitle} excludeFromStaticSearch={true} indexStatus="noindex, follow">
     <div class="tag-table">
         {tagMap.map((tag) => (
             <div class="tag-table-row">
-                <span style={`display: inline; align-self: center; margin-right : 2px; border-radius: 50%; width: .33em; height: .33em; background-color: ${tag.color};`}></span>
+                <TagDot tag={tag} styles="display: inline; align-self: center;" />
                 <span class="tag-table-cell-left tag"><a href={`/tags/${slugify(tag.name)}/`}>{tag.name}</a></span>
                 <span class="tag-table-cell-middle"></span>
                 <span class="tag-table-cell-right">{tagDict[tag.name]}</span>

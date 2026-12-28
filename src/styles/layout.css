@@ -2,3 +2,10 @@ main {
     max-width: clamp(250px, 60ch, 100%);
     margin: auto;
 }
+
+@media screen and (width < 768px) {
+    main {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+}

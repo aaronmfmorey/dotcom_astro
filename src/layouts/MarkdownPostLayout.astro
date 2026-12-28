@@ -12,7 +12,7 @@ const { frontmatter, post, showByline, showWordCount } = Astro.props;
                 showWordCount={frontmatter.showWordCount ?? showWordCount ?? false}
                 showByline={frontmatter.author ?? showByline ?? false}
         />
-        <PostTagList tags={frontmatter.tags} />
+        <PostTagList tags={frontmatter.tags ?? []} />
         <slot />
     </div>
 </BaseLayout>

@@ -82,6 +82,9 @@ export const getAllTagsForAuthorMatch = function(allPosts: Array<any>): Array<st
 }
 
 export const buildTagColorsMap = function(tagStrings: Array<string>): Array<Tag>  {
+    if (tagStrings && tagStrings.length === 0) {
+        return [];
+    }
     return tagStrings.map(tag => {
         let tagHash = crypto.hash('md5', tag, 'hex');
         let color = `#${tagHash.substring(0,6)}`;

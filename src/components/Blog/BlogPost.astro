@@ -7,6 +7,7 @@ import Divider from "@components/Divider.astro";
 const {post, frontmatter, isLast = false} = Astro.props;
 const detailUrl = `/posts/${post.id}/`;
 const renderedDescription = await renderMarkdown(post.data.description);
+const postTags = frontmatter.tags ?? [];
 ---
 <div class="">
     <div class="blog-post-date">{humanReadableDate(frontmatter.pubDate.toString())}</div>
@@ -17,7 +18,7 @@ const renderedDescription = await renderMarkdown(post.data.description);
             showWordCount={true}
             showByline={false}
     />
-    <PostTagList tags={frontmatter.tags} />
+    <PostTagList tags={postTags} />
     {
         !!post.data.description && post.data.description !== post.data.title
             ? <div class="post-excerpt" set:html={renderedDescription} />

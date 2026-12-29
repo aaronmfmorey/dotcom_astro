@@ -187,9 +187,8 @@ h6 > code {
 
 .mono-subhead {
     font-family: var(--ff-sans);
-    color: var(--medium-grey);
     font-weight: 300;
-    font-size: .8em;
+    font-size: clamp(12px, 2vw, .8em);
 }
 
 /* Page find */

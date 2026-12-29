@@ -1,5 +1,5 @@
 main {
-    max-width: clamp(250px, 60ch, 100%);
+    width: clamp(250px, max(100px, 60ch), 100%);
     margin: auto;
 }
 

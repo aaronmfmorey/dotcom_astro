@@ -31,11 +31,11 @@ posts.sort(function (a, b) {
 ---
 <BaseLayout pageTitle={originalTag} excludeFromStaticSearch={true}>
     <p><a href="/tags/">&laquo; All tags</a></p>
-    <ul>
+    <div>
         {
             posts.map((post, index, array) => (
                 <BlogPost post={post} frontmatter={post.data} isLast={index === array.length - 1} />
             ))
         }
-    </ul>
+    </div>
 </BaseLayout>

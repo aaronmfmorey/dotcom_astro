@@ -54,7 +54,7 @@ let tagMap: Tag[] = buildTagColorsMap(sortedTags);
         display: flex;
         flex-direction: row;
         line-height: 1.5em;
-        width: clamp(50px, 30ch, 600px);
+        width: clamp(50px, min(60ch, 80vw), 600px);
     }
 
     span.tag-table-cell-left {
@@ -67,6 +67,7 @@ let tagMap: Tag[] = buildTagColorsMap(sortedTags);
         width: auto;
         border-bottom: 1px dotted black;
         flex-grow: 3;
+        margin-bottom: .5em;
     }
     span.tag-table-cell-right {
       margin-left: 10px;

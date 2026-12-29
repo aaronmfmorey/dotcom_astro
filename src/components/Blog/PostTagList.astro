@@ -9,7 +9,7 @@ import { buildTagColorsMap } from '@utils/utils.ts';
 import TagDot from "@components/Blog/TagDot.astro";
 const tagMap: Tag[] = buildTagColorsMap(tags);
 ---
-<span class="pb-[10px] byline-wrapper">
+<span class="pb-[10px] byline-wrapper mono-subhead">
     {
         !!tagMap ?
             tagMap.map((tag, index, arr) => <span style="white-space: nowrap;">

@@ -87,7 +87,9 @@ export const buildTagColorsMap = function(tagStrings: Array<string>): Array<Tag>
     }
     return tagStrings.map(tag => {
         let tagHash = crypto.hash('md5', tag, 'hex');
-        let color = `#${tagHash.substring(0,6)}`;
+        let modVal = BigInt("0x" + tagHash.substring(0,6)) % BigInt(100);
+        let color = `var(--gen-color-${(modVal + BigInt(1)).toString().padStart(3, "0")})`;
+        console.log("color: ", color);
         return {name: tag, color: color};
     });
 }

@@ -4,7 +4,7 @@ const {frontmatter, post, showWordCount, showByline} = Astro.props;
 const wordCount = post ? post.body.split(' ').length : null;
 const minutes = Math.ceil(wordCount / 200);
 ---
-<span class="post-byline">
+<span class="post-byline mono-subhead">
     {
         showByline ?
             <span>
@@ -23,9 +23,3 @@ const minutes = Math.ceil(wordCount / 200);
             : ""
     }
 </span>
-<style>
-    .post-byline {
-        font-style: italic;
-        color: var(--medium-grey);
-    }
-</style>

@@ -185,6 +185,13 @@ h6 > code {
     @apply glassy;
 }
 
+.mono-subhead {
+    font-family: var(--ff-sans);
+    color: var(--medium-grey);
+    font-weight: 300;
+    font-size: .8em;
+}
+
 /* Page find */
 .pf-trigger-btn {
     border: none !important;

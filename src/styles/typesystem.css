@@ -26,9 +26,18 @@ p {
     text-wrap: pretty;
 }
 
+html {
+    font-family: var(--ff-oldstyle);
+}
+
 @media screen and (width > 768px) {
     :root{
         --font-size-factor: 1.2;
+    }
+
+    html {
+        font-size: clamp(14px, 3vw, var(--font-size));
+        font-family: var(--ff-oldstyle);
     }
 }
 
@@ -41,11 +50,6 @@ p {
     p {
         text-align: left;
     }
-}
-
-html {
-    font-size: var(--font-size);
-    font-family: var(--ff-oldstyle);
 }
 
 h6 {

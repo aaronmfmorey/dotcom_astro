@@ -51,5 +51,5 @@ if [[ $web_push < $content_push ]]; then
   cd ~/Projects/production/dotcom_astro || exit 1
   ./scripts/bump_version.sh --yes
 else 
-  echo "`date -u '+%Y-%m-%dT%H:%M:%SZ'` Nothing to push" >> $log
+  echo "`date -u 'Nothing to push" >> $log
 fi
